@@ -6,6 +6,8 @@ def download_and_save_dataset():
     dataset_name = "zeroshot/twitter-financial-news-sentiment"
     output_dir = "data/twfsentiment"
     
+    os.makedirs(output_dir, exist_ok=True)
+
     dataset = load_dataset(dataset_name)
     
     for split_name, split_data in dataset.items():

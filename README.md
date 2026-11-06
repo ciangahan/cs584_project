@@ -29,3 +29,10 @@ KAGGLE_API_TOKEN=api_key_string
 uv run scripts/download_twf_sentiment.py
 uv run scripts/download_twf_classification.py
 ```
+
+### Run Tokenizer Scripts
+
+```
+uv run scripts/tokenizer_classification.py
+uv run scripts/tokenizer_sentiment.py
+```
