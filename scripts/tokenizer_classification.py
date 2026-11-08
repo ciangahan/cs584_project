@@ -60,13 +60,9 @@ pd.DataFrame({
     "label":  valid_labels,
 }).to_csv(os.path.join(OUTPUT_DIR, "valid.csv"), index=False, quoting=1)
 
-#Same embedding model used in the homeworks
+#Load the twitter embedding model
 def load_embedding_model():
-  """ Load GloVe Vectors
-  Return:
-  wv_from_bin: All 400000 embeddings, each lengh 200
-  """
-  wv_from_bin = api.load("glove-wiki-gigaword-200")
+  wv_from_bin = api.load("glove-twitter-200")
   print("Loaded vocab size %i" % len(list(wv_from_bin.index_to_key)))
   return wv_from_bin
 # -----------------------------------
