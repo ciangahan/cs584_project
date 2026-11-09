@@ -10,7 +10,9 @@ wheels/
 .venv
 .env
 uv.lock
+embedding_matrix.npy
 
+artifacts/
 data/
 
 .DS_Store
