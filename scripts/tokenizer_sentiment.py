@@ -18,12 +18,15 @@ def clean_text(text):
 
 #load the raw data
 train_df = pd.read_csv("data/twfsentiment/train.csv") 
-valid_df = pd.read_csv("data/twfsentiment/validation.csv") 
+valid_df = pd.read_csv("data/twfsentiment/valid.csv") 
+test_df = pd.read_csv("data/twfsentiment/test.csv")
 
 train_text = train_df["text"].astype(str).values
 valid_text = valid_df["text"].astype(str).values
+test_text = test_df["text"].astype(str).values
 train_labels = train_df["label"].values
 valid_labels = valid_df["label"].values
+test_labels = test_df["label"].values
 
 #uses a TextVectorization layer to both clean and tokenize the data
 vectorize_layer = tf.keras.layers.TextVectorization(
@@ -45,6 +48,9 @@ train_sequences = np.concatenate([vectorize_layer(b).numpy() for b in train_sequ
 valid_sequences_ds = tf.data.Dataset.from_tensor_slices(valid_text).batch(1024)
 valid_sequences = np.concatenate([vectorize_layer(b).numpy() for b in valid_sequences_ds], axis=0).astype(np.int32)
 
+test_sequences_ds = tf.data.Dataset.from_tensor_slices(test_text).batch(1024)
+test_sequences = np.concatenate([vectorize_layer(b).numpy() for b in test_sequences_ds], axis=0).astype(np.int32)
+
 OUTPUT_DIR = os.path.join("clean_data", "twfsentiment")
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -59,6 +65,11 @@ pd.DataFrame({
     "tokens": [" ".join(map(str, row)) for row in valid_sequences],
     "label":  valid_labels,
 }).to_csv(os.path.join(OUTPUT_DIR, "valid.csv"), index=False, quoting=1)
+
+pd.DataFrame({
+    "tokens": [" ".join(map(str, row)) for row in test_sequences],
+    "label":  test_labels,
+}).to_csv(os.path.join(OUTPUT_DIR, "test.csv"), index=False, quoting=1)
 
 #Load the twitter embedding model
 def load_embedding_model():
