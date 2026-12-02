@@ -50,7 +50,8 @@ METRIC_GOALS = {
     "precision":        "High",
     "recall":           "High",
     "kappa":            "High",
-    "roc_auc":          "High"
+    "roc_auc":          "High",
+    "sentiment_cost":   "Low",
 }
 
 def evaluate_model(
@@ -104,6 +105,7 @@ def evaluate_model(
         metrics["kappa"] = cohen_kappa_score(y_true, y_pred)
         if sentiment_cost_matrix is not None:
             metrics["sentiment_cost"] = np.sum(sentiment_cost_matrix[y_true, y_pred])
+        metrics["class_labels"] = ["bearish", "bullish", "neutral"]
     
     elif task_type in ["price_movement", "price_movement_single_period"]:
         metrics["roc_auc"] = roc_auc_score(y_true, y_prob, multi_class="ovr")
@@ -129,7 +131,7 @@ def compare_models(metrics_list: list[dict]) -> pd.DataFrame:
         
     for m in metrics_list:
         if (cm := m.get("confusion_matrix")) is not None:
-            disp = ConfusionMatrixDisplay(confusion_matrix=cm)
+            disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=m.get("class_labels"))
             disp.plot(cmap="Blues")
             plt.title(f"Confusion Matrix: {m.get('name', 'Unknown')}")
             plt.show()
