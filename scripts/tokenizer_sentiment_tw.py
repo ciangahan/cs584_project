@@ -7,14 +7,14 @@ import tensorflow as tf
 
 # tokenize new sentiment dataset based on existing sentiment vocab
 
-VOCAB_PATH = os.path.join("clean_data", "twfsentiment", "vocab_verified.txt")
-MATRIX_PATH = os.path.join("clean_data", "twfsentiment", "embedding_matrix.npy")
+VOCAB_PATH = os.path.join("clean_data", "twfsentiment", "vocab_ext.txt")
+MATRIX_PATH = os.path.join("clean_data", "twfsentiment", "embedding_matrix_extended.npy")
 IN_DIR = os.path.join("data", "twfhydrated")
 OUT_DIR = os.path.join("clean_data", "twfhydrated")
 
 INPUTS = {
-    "train_senttok": os.path.join(IN_DIR, "tweetfinsent_train_clean.csv"),
-    "test_senttok": os.path.join(IN_DIR, "tweetfinsent_test_clean.csv"),
+    "train_senttok_ext": os.path.join(IN_DIR, "tweetfinsent_train_clean.csv"),
+    "test_senttok_ext": os.path.join(IN_DIR, "tweetfinsent_test_clean.csv"),
 }
 
 LABEL_MAP = {"NEGATIVE": 0, "POSITIVE": 1, "NEUTRAL": 2}
