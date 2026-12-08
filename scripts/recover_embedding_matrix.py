@@ -11,7 +11,6 @@ for i, w in enumerate(vocab):
 
 np.save("clean_data/twfsentiment/embedding_matrix_extended.npy", mat)
 
-
 # # build extended embedding matrix
 # VOCAB_OLD = os.path.join("../clean_data", "twfsentiment", "vocab_verified.txt")
 # VOCAB_EXT = os.path.join("../clean_data", "twfsentiment", "vocab_ext.txt")
@@ -22,7 +21,6 @@ np.save("clean_data/twfsentiment/embedding_matrix_extended.npy", mat)
 # with open(VOCAB_EXT, encoding="utf-8") as f:
 #     vocab_ext = f.read().split("\n")
 #     n_ext = len(vocab_ext)
-
 
 # wv = api.load("glove-twitter-200")
 # ext = np.zeros((n_ext, 200), dtype="float32")
